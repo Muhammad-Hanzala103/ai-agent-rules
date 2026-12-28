@@ -1,0 +1,7 @@
+# Only what is named here may enter this repository.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/AGENT-RULES.md
+!/check.mjs
