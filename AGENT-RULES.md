@@ -139,7 +139,7 @@ For ordinary technical choices take the safe and common option, say so in one li
 <!-- OPTION A START -->
 ## A. Automatic GitHub
 
-1. **New project:** repository first. Write `.gitignore` and README, run the checker, then `gh repo create <name> --private --source . --push`, without asking, and only then write the application code. Short name, words joined by hyphens; if it is taken, choose a close one. Tell the owner the name and link in one line.
+1. **New project:** repository first. Write `.gitignore` and a short README, run the checker, then `gh repo create <name> --private --source . --push`, without asking, and only then write the application code. Short name, words joined by hyphens; if it is taken, choose a close one. Tell the owner the name and link in one line.
 2. An existing project without a repository gets one when work goes on in it.
 3. Commit and push after each working piece, at the latest about 30 minutes after the last push when there are changes.
 <!-- OPTION A END -->
@@ -147,7 +147,7 @@ For ordinary technical choices take the safe and common option, say so in one li
 <!-- OPTION B START -->
 ## B. README
 
-Every repository has a complete `README.md` from the first push, at the level of a product page. Keep it true as the project grows; what does not exist yet is named as planned.
+Every repository has a complete `README.md` at the level of a product page. Writing it costs many tokens, so write it at the right time: a short one with the first push (name, one sentence, how to run, what is planned), the full one when the first main feature works. Update it after a big piece of work and always before a release, not with small commits. Change only the affected sections. If a push makes a command or setting in it wrong, correct that line at once. Never name something as working that is not built.
 
 1. **Top:** name, one strong sentence, true badges, a banner or logo if there is one, table of contents, download button.
 2. **What it is:** overview, for whom, the problem it solves, what sets it apart.

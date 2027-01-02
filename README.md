@@ -56,7 +56,7 @@ You need [Git](https://git-scm.com), the [GitHub CLI](https://cli.github.com) an
 | Part | In short |
 |---|---|
 | A. Automatic GitHub | Private repository first, then commit and push without asking |
-| B. README | A complete README in every project |
+| B. README | A complete README, updated after big work and before releases to save tokens |
 | C. Downloads | Finished apps are published as files that people can download |
 | D. Storage | Build leftovers are cleaned up; your own files are never deleted without a yes |
 | E. Android phone | Install and test your app over wireless debugging |
