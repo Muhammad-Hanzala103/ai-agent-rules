@@ -1,6 +1,6 @@
 # AI Agent Rules
 
-**One file that makes your AI coding agent work like a careful professional: it creates the repository, pushes your work, writes the README, and keeps your keys off GitHub.**
+**One file that makes your AI coding agent work like a careful professional: it keeps your keys off GitHub, builds with security in mind, reviews the whole project, and can push your work for you.**
 
 ![Format](https://img.shields.io/badge/format-Markdown-1f6feb) ![Checker](https://img.shields.io/badge/checker-Node.js-3c873a) ![License](https://img.shields.io/badge/license-MIT-c08f2b)
 
@@ -26,7 +26,7 @@
 
    > Read AGENT-RULES.md and do Part 1 for me.
 
-3. The agent names what it wants to do without asking each time, and waits for your one yes. Then it sets everything up.
+3. The agent shows the optional parts and asks which you want. Then it sets everything up.
 4. Start a new session. The rules now hold for all your projects.
 
 You need [Git](https://git-scm.com), the [GitHub CLI](https://cli.github.com) and [Node.js](https://nodejs.org). If one is missing, the agent tells you. You sign in to GitHub yourself; never give an agent a password or token.
@@ -35,22 +35,34 @@ You need [Git](https://git-scm.com), the [GitHub CLI](https://cli.github.com) an
 
 1. Upar **Download** dabayein aur file apne project folder mein rakhein.
 2. Apne agent (Antigravity, Codex, Claude, koi bhi) ko likhein: **"Read AGENT-RULES.md and do Part 1 for me."**
-3. Agent ek dafa ijazat maangega, phir sab khud set kar dega.
+3. Agent poochega ke kaun se optional hissay chahiye, phir sab khud set kar dega.
 4. Us ke baad naya session kholein. Ab yeh rules aap ke har project par chalenge.
 
 ## What your agent will do
 
+**Core rules, always installed**
+
 | Rule | In short |
 |---|---|
-| **GitHub** | A new project gets a private repository, with a commit and push after every finished task |
 | **Secrets** | Keys, `.env`, databases and data of real people never go to GitHub, not even into a private repository |
-| **README** | Every project gets a complete README, without invented claims |
-| **Downloads** | Finished apps are published as files that people can download |
-| **Storage** | Build leftovers are cleaned up; your own files are never deleted without a yes |
-| **Fonts** | A matching set for Urdu, Arabic and English. Leave this part out if you have your own |
+| **Security** | Permission checks on the server, validated input, rate limits, safe packages ([APPSEC.md](APPSEC.md)) |
+| **Deployment** | Only after tests and checks, with a way back and your yes |
+| **Critic review** | A separate agent rates the whole project and reports feature completion ([CRITIC.md](CRITIC.md)) |
+| **Plugins, skills, MCP** | Connected ones are used; a new one only after your yes |
 | **Quality** | Test before saying "done", and say plainly what was not checked |
 
-It always asks first before it makes something public, force-pushes, deletes a repository, spends money or sends messages.
+**Optional parts, you choose**
+
+| Part | In short |
+|---|---|
+| A. Automatic GitHub | Private repository first, then commit and push without asking |
+| B. README | A complete README in every project |
+| C. Downloads | Finished apps are published as files that people can download |
+| D. Storage | Build leftovers are cleaned up; your own files are never deleted without a yes |
+| E. Android phone | Install and test your app over wireless debugging |
+| F. Fonts | A matching set for Urdu, Arabic and English |
+
+These rules lower the risk; they do not make an application impossible to hack.
 
 ## How it works
 
@@ -67,7 +79,9 @@ flowchart LR
 
 | File here | For |
 |---|---|
-| `AGENT-RULES.md` | Everything: setup, rules and the checker inside it. This one is enough |
+| `AGENT-RULES.md` | Setup, rules, options and the checker inside it. Start with this one |
+| `APPSEC.md` | Security and deployment standard; the agent downloads it during setup |
+| `CRITIC.md` | Instructions for the reviewing agent; downloaded during setup |
 | `check.mjs` | The checker alone, if you only want that |
 
 ## Which agents

@@ -12,13 +12,15 @@ const STOP = {
   'Google key': /AIza[\w-]{35}|AQ\.[\w-]{40,}|GOCSPX-[\w-]{28}/, 'AI service key': /sk-(?:proj-|or-v1-|ant-)?[A-Za-z0-9_-]{32,}|gsk_[A-Za-z0-9]{40,}|hf_[A-Za-z]{30,}/,
   'GitHub token': /gh[pousr]_[A-Za-z0-9]{36}|github_pat_\w{60,}/, 'cloud or payment key': /AKIA[0-9A-Z]{16}|[sr]k_live_\w{20,}|sb_secret_[\w-]{20,}|SG\.[\w-]{20,}\.[\w-]{30,}/,
   'chat token': /xox[baprs]-[\w-]{20,}|\b\d{8,10}:AA[\w-]{33}\b|\bEAA[A-Za-z0-9]{80,}/, 'private key': /-----BEGIN (?:[A-Z]+ )*PRIVATE KEY-----\s*[A-Za-z0-9+/=]{20,}/,
-  'database address with password': /(?:mongodb(?:\+srv)?|postgres(?:ql)?|mysql(?:\+\w+)?|redis):\/\/[^\s:@/"'<>]+:(?!pass|postgres|root|user|admin|\$|<|\{|your)[^\s@"'<>]{4,}@(?!localhost|127\.)/i,
+  'database address with password': /(?:mongodb(?:\+srv)?|postgres(?:ql)?|mysql(?:\+\w+)?|redis):\/\/[^\s:@/"'<>]+:(?!(?:pass|password|postgres|root|user|admin)@|\$|<|\{|your)[^\s@"'<>]{4,}@(?!localhost|127\.)/i,
 };
 const LOOK = {
+  'secret with a fallback value': /(?:process\.env\.|process\.env\[["']|getenv\(["']|environ\.get\(["'])\w*(?:SECRET|KEY|TOKEN|PASSWORD|PASS)\w*["'\]]*\s*(?:\|\||\?\?|,)\s*["'][^"'\s]{4,}["']/i,
   'password or key in the code': /(?:password|passwd|secret|api_?key|access_?token)["']?\s*[:=]\s*["'](?!your|example|change|test|<|\$|\{)[^"'\s]{8,80}["']/i,
   'e-mail address': /[\w.%+-]{3,}@(?:gmail|yahoo|hotmail|outlook|icloud)\.com/i, 'phone number': /(?<![\d.])(?:\+92|0092|0)[\s-]?3\d{2}[\s-]?\d{7}(?!\d)/, 'CNIC number': /\b\d{5}-\d{7}-\d\b/,
 };
 const FILES = /(^|\/)(\.env(\.(?!example$|sample$|template$)[\w.]+)?|[^/]*\.(db|sqlite3?|sqlite-(wal|shm)|bak|dump|mdf|ldf|jks|keystore|p12|pfx|pem|ppk|kdbx)|id_(rsa|ed25519|ecdsa)|service[-_]?account[^/]*\.json|client_secret[^/]*\.json|key\.properties)$/i;
+const DATA = /\.(xlsx?|csv|sql)$/i;
 const REBUILT = /(^|\/)(node_modules|\.venv|venv|__pycache__|\.vs)\//;
 const PLAIN = /\.(png|jpe?g|gif|webp|ico|mp[34]|wav|ogg|webm|ttf|otf|woff2?|zip|apk|exe|dll|pdf|docx|pptx|xlsx)$|(^|\/)[^/]*lock[^/]*$/i;
 
@@ -32,6 +34,7 @@ if (all) list = git(['rev-list', '--objects', '--all']).toString().split('\n').m
 for (const [, path] of list) {
   if (REBUILT.test(path)) add('STOP', 'folder that can be made again', path.replace(/(node_modules|\.venv|venv|__pycache__|\.vs)\/.*/, '$1/'));
   else if (FILES.test(path)) add(/(^|\/)(tests?|fixtures)\//i.test(path) ? 'look' : 'STOP', 'private kind of file', path);
+  else if (DATA.test(path)) add('look', 'data file, make sure it holds no real people', path);
 }
 list = list.filter(([, path]) => !PLAIN.test(path) && !REBUILT.test(path));
 const names = new Map(list);
