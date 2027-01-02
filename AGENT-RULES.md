@@ -35,8 +35,8 @@ git config --global user.name "<GitHub name>"
 
 **4. Make the folder `.agent-rules`** in the home folder of the user. Save the code from **Part 3** there, unchanged, as `check.mjs`. Download these two into the same folder and read them before you go on:
 
-- https://github.com/Muhammad-Hanzala103/ai-agent-rules/releases/latest/download/APPSEC.md (security and deployment standard)
-- https://github.com/Muhammad-Hanzala103/ai-agent-rules/releases/latest/download/CRITIC.md (project review and rating)
+- https://raw.githubusercontent.com/Muhammad-Hanzala103/ai-agent-rules/main/APPSEC.md (security and deployment standard)
+- https://raw.githubusercontent.com/Muhammad-Hanzala103/ai-agent-rules/main/CRITIC.md (project review and rating)
 
 **5. Install the rules.** Copy the core rules (between `RULES START` and `RULES END`) and the chosen options into the global rules file of the agent. If that file already has content, make a backup and keep the content. Where an old rule contradicts a new one, ask the owner.
 

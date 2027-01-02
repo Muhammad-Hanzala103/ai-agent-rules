@@ -4,7 +4,7 @@
 
 ![Format](https://img.shields.io/badge/format-Markdown-1f6feb) ![Checker](https://img.shields.io/badge/checker-Node.js-3c873a) ![License](https://img.shields.io/badge/license-MIT-c08f2b)
 
-### [⬇ Download AGENT-RULES.md](https://github.com/Muhammad-Hanzala103/ai-agent-rules/releases/latest/download/AGENT-RULES.md)
+### [⬇ Download AGENT-RULES.md](https://raw.githubusercontent.com/Muhammad-Hanzala103/ai-agent-rules/main/AGENT-RULES.md)
 
 ## Contents
 
